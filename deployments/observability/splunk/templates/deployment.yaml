@@ -11,6 +11,7 @@ spec:
       app: splunk
   template:
     metadata:
+# This is where the actual label is stamped onto the Pod. This exactly matches the selector in the service.yaml
       labels:
         app: splunk
     spec:
