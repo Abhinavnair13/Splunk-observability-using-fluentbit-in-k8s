@@ -1,0 +1,18 @@
+# Shared Database Connections
+rabbitmq:
+  url: "amqp://guest:guest@rabbitmq-service:5672/"
+  
+postgres:
+  url: "postgres://user:password@postgres-service:5432/app_db?sslmode=disable"
+
+# Producer Settings
+producer:
+  image: "my-go-producer:latest"
+  imagePullPolicy: Never
+  replicas: 1
+
+# Consumer Settings
+consumer:
+  image: "my-go-consumer:latest"
+  imagePullPolicy: Never
+  replicas: 1

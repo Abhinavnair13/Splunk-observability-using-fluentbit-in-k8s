@@ -1,0 +1,7 @@
+splunk:
+#http event collector 
+  hec:
+    enabled: true
+    token: "my-super-secret-token-123"
+  password: "SplunkPassword123!"
+  acceptLicense: true

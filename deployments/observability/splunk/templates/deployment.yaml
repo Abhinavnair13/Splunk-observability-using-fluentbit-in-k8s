@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: splunk
+  labels:
+    app: splunk
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: splunk
+  template:
+    metadata:
+      labels:
+        app: splunk
+    spec:
+      containers:
+        - name: splunk
+          image: splunk/splunk:latest
+          securityContext:         
+            runAsUser: 41812       # <--- Run natively as the 'splunk' user
+          resources:
+            requests:
+              memory: "4Gi"
+              cpu: "2"
+          env:
+            - name: SPLUNK_START_ARGS
+              value: "--accept-license"
+            - name: SPLUNK_GENERAL_TERMS
+              value: "--accept-sgt-current-at-splunk-com"
+            - name: SPLUNK_HOME_OWNERSHIP_ENFORCEMENT
+              value: "false"       # <--- Tell it to skip the sudo ownership checks
+            - name: SPLUNK_PASSWORD
+              value: {{ .Values.splunk.password | quote }}
+            - name: SPLUNK_HEC_TOKEN
+              value: {{ .Values.splunk.hec.token | quote }}
+          ports:
+            - containerPort: 8000
+              name: web
+            - containerPort: 8088
+              name: hec

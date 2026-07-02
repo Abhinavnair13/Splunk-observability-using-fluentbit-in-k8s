@@ -1,0 +1,5 @@
+apiVersion: v2
+name: splunk-local
+description: A local standalone Splunk instance for Minikube
+version: 0.1.0
+appVersion: "latest"
